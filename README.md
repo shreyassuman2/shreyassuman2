@@ -10,7 +10,7 @@ Computer Science and Engineering student at Santa Clara University.
 
 </div>
 
-### Projects
+<h3 align="center">Projects</h3>
 
 <div align="center">
 
