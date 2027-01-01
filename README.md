@@ -4,7 +4,7 @@
 
 Computer Science and Engineering student at Santa Clara University.
 
-<a href="https://shreyassuman.com">shreyassuman.com</a> &nbsp;/&nbsp; <a href="https://www.linkedin.com/in/shreyas-suman-ba9691355/">LinkedIn</a> &nbsp;/&nbsp; <a href="https://shreyassuman.com/resume.pdf">Resume</a>
+<a href="https://shreyassuman.com">shreyassuman.com</a> &nbsp;/&nbsp; <a href="https://www.linkedin.com/in/shreyas-suman-ba9691355/">LinkedIn</a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img alt="Santa Clara University, B.S. Computer Science and Engineering. Languages: Python, C++, Java, C, TypeScript, JavaScript. Libraries: FastAPI, React, pandas, statsmodels, JUCE. Cloud: AWS, Supabase, PostgreSQL, Docker. Email: ssuman4@scu.edu. LinkedIn: in/shreyas-suman-ba9691355. GitHub: shreyassuman2." src="assets/about-light.svg" width="100%"></picture>
 
