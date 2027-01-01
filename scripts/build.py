@@ -20,17 +20,13 @@ INFO = [
 
 CARDS = {
     "spectra": ("Spectra", "C++, JUCE",
-                ["Free audio plugin that freezes a moment", "of sound and stretches it into a pad."],
-                "uses 1.8% of one CPU core"),
+                ["Free audio plugin that freezes a moment", "of sound and stretches it into a pad."]),
     "runway": ("Runway", "AWS x A10 Hackathon",
-               ["AI finance team for startups. Catches wasted", "spend, negotiates renewals by email."],
-               "team of 4, 2 days"),
+               ["AI finance team for startups. Catches wasted", "spend, negotiates renewals by email."]),
     "talosai": ("TalosAI", "CrowdStrike x AIC Hackathon",
-                ["Triage for security alerts and phishing,", "built to catch text hidden to fool the AI."],
-                "tied 3rd, 96.7% agreement on held-out emails"),
+                ["Triage for security alerts and phishing,", "built to catch text hidden to fool the AI."]),
     "sleeper": ("Sleeper", "FastAPI, React",
-                ["Pick five albums you like, get one niche", "album to play next. No LLM involved."],
-                "live at sleeper-pick.vercel.app"),
+                ["Pick five albums you like, get one niche", "album to play next. No LLM involved."]),
 }
 
 THEMES = {
@@ -107,14 +103,13 @@ def art(key, t):
 
 
 def card(key, t):
-    title, kicker, summary, fact = CARDS[key]
+    title, kicker, summary = CARDS[key]
     body = art(key, t) + f'<path d="M24 92.5H376" stroke="{t["line"]}"/>'
     body += f'<text class="s" x="24" y="130" font-size="25" font-weight="700" fill="{t["ink"]}">{escape(title)}</text>'
     body += f'<text class="m" x="376" y="129" text-anchor="end" font-size="11.5" fill="{t["muted"]}">{escape(kicker)}</text>'
     for i, line in enumerate(summary):
         body += f'<text class="s" x="24" y="{158 + i * 21}" font-size="15.5" fill="{t["ink"]}">{escape(line)}</text>'
-    body += f'<text class="m" x="24" y="210" font-size="12.5" fill="{t["muted"]}">{escape(fact)}</text>'
-    return svg(400, 230, t, body, gap=8)  # the gap keeps stacked cards apart
+    return svg(400, 206, t, body, gap=8)  # the gap keeps stacked cards apart
 
 
 def main():
