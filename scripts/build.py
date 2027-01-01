@@ -1,17 +1,12 @@
-"""Draws the SVGs in assets/.
-
-  python3 scripts/build.py           redraw everything from the saved data.json
-  python3 scripts/build.py --fetch   first refresh data.json from GitHub (needs GITHUB_TOKEN)
+"""Draws the SVGs in assets/. Run: python3 scripts/build.py
 
 Standard library only. Edit INFO and CARDS below to change the text.
 """
-import base64, json, math, os, random, sys, urllib.request
+import base64, math, random
 from html import escape
 from pathlib import Path
 
-USER = "shreyassuman2"
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "scripts" / "data.json"
 
 INFO = [
     ("school", "Santa Clara University"),
@@ -20,6 +15,10 @@ INFO = [
     ("languages", "Python, C++, Java, C, TypeScript, JavaScript"),
     ("libraries", "FastAPI, React, pandas, statsmodels, JUCE"),
     ("cloud", "AWS, Supabase, PostgreSQL, Docker"),
+    None,
+    ("email", "ssuman4@scu.edu"),
+    ("linkedin", "in/shreyas-suman-ba9691355"),
+    ("github", "shreyassuman2"),
 ]
 
 CARDS = {
@@ -71,21 +70,10 @@ def spectrum(n, seed):
 
 
 def header(t):
-    """The name over a spectrum that plays for a few seconds, then freezes (what Spectra does to sound)."""
-    rng, css, w, h, n = random.Random(4), "", 840, 300, 97
-    for k in range(9):
-        steps = "".join(f"{p}%{{transform:scaleY({rng.uniform(.25, 1.25):.2f})}}" for p in range(0, 91, 9))
-        css += f"@keyframes f{k}{{{steps}100%{{transform:scaleY(1)}}}}.b{k}{{animation:f{k} 4.5s ease-in-out both}}"
-    css += ("rect[class]{transform-box:fill-box;transform-origin:50% 100%}"
-            "@media (prefers-reduced-motion:reduce){rect[class]{animation:none}}")
-    step = (w - 80) / n
-    bars = "".join(
-        f'<rect class="b{rng.randrange(9)}" x="{40 + i * step:.1f}" y="{264 - 92 * v:.1f}" '
-        f'width="{step * .5:.1f}" height="{92 * v:.1f}" fill="{t["ink"]}" opacity="{.28 + .72 * v:.2f}"/>'
-        for i, v in enumerate(spectrum(n, 2)))
-    name = (f'<text x="420" y="112" text-anchor="middle" font-size="68" fill="{t["ink"]}" '
+    w, h = 840, 190
+    name = (f'<text x="420" y="118" text-anchor="middle" font-size="68" fill="{t["ink"]}" '
             f"style=\"font-family:'SS Wordmark',{SANS}\">Shreyas Suman</text>")
-    return svg(w, h, t, name + bars, css, ("name",))
+    return svg(w, h, t, name, fonts=("name",))
 
 
 def sphere(t, x0, y0):
@@ -106,16 +94,12 @@ def sphere(t, x0, y0):
     return out
 
 
-def about(t, data):
-    rows = list(INFO)
-    if data.get("stats"):
-        s = data["stats"]
-        rows += [None, ("past year", f'{s["contributions"]:,} contributions'), ("public repos", str(s["repos"]))]
+def about(t):
     h = 270
     # center the rows: 24px each, 12px per blank line
-    y = (h - sum(12 if row is None else 24 for row in rows)) / 2 + 17
+    y = (h - sum(12 if row is None else 24 for row in INFO)) / 2 + 17
     lines = []
-    for row in rows:
+    for row in INFO:
         if row is None:
             y += 12
             continue
@@ -159,29 +143,9 @@ def card(key, t):
     return svg(400, 230, t, body, gap=8)  # the gap keeps stacked cards apart
 
 
-def fetch():
-    query = """query($u:String!){user(login:$u){
-      contributionsCollection{contributionCalendar{totalContributions}}
-      repositories(privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false){totalCount}}}"""
-    req = urllib.request.Request(
-        "https://api.github.com/graphql",
-        json.dumps({"query": query, "variables": {"u": USER}}).encode(),
-        {"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        res = json.load(r)
-    if res.get("errors"):
-        sys.exit(f"GitHub API error: {res['errors']}")
-    u = res["data"]["user"]
-    return {"stats": {"contributions": u["contributionsCollection"]["contributionCalendar"]["totalContributions"],
-                      "repos": u["repositories"]["totalCount"]}}
-
-
 def main():
-    if "--fetch" in sys.argv:
-        DATA.write_text(json.dumps(fetch(), indent=2) + "\n")
-    data = json.loads(DATA.read_text())
     for name, t in THEMES.items():
-        files = {"header": header(t), "about": about(t, data), **{f"card-{k}": card(k, t) for k in CARDS}}
+        files = {"header": header(t), "about": about(t), **{f"card-{k}": card(k, t) for k in CARDS}}
         for file, content in files.items():
             (ROOT / "assets" / f"{file}-{name}.svg").write_text(content)
 
