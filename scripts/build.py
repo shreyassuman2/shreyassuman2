@@ -8,17 +8,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Two columns: what I use, how to reach me
 INFO = [
-    ("school", "Santa Clara University"),
-    ("degree", "B.S. Computer Science & Engineering"),
-    None,
-    ("languages", "Python, C++, Java, C, TypeScript, JavaScript"),
-    ("libraries", "FastAPI, React, pandas, statsmodels, JUCE"),
-    ("cloud", "AWS, Supabase, PostgreSQL, Docker"),
-    None,
-    ("email", "ssuman4@scu.edu"),
-    ("linkedin", "in/shreyas-suman-ba9691355"),
-    ("github", "shreyassuman2"),
+    [("languages", "Python, C++, Java, C, TypeScript, JavaScript"),
+     ("libraries", "FastAPI, React, pandas, statsmodels, JUCE"),
+     ("cloud", "AWS, Supabase, PostgreSQL, Docker")],
+    [("email", "ssuman4@scu.edu"),
+     ("linkedin", "in/shreyas-suman-ba9691355"),
+     ("github", "shreyassuman2")],
 ]
 
 CARDS = {
@@ -76,37 +73,14 @@ def header(t):
     return svg(w, h, t, name, fonts=("name",))
 
 
-def sphere(t, x0, y0):
-    """The gray dot from the site's favicon, shaded out of characters."""
-    ramp, out, rows, cols = " .:-=+*#%@", "", 17, 34
-    for r in range(rows):
-        line = ""
-        for c in range(cols):
-            x, y = (c + .5) / cols * 2 - 1, (r + .5) / rows * 2 - 1
-            d = x * x + y * y
-            if d > 1:
-                line += "\u00a0"
-                continue
-            lum = max(0, -.5 * x - .6 * y + .62 * math.sqrt(1 - d))
-            level = min(8, int(lum * 9))
-            line += ramp[1 + (level if t is THEMES["dark"] else 8 - level)]
-        out += f'<text class="m" xml:space="preserve" x="{x0}" y="{y0 + r * 13.2:.1f}" font-size="11" fill="{t["muted"]}">{line}</text>'
-    return out
-
-
 def about(t):
-    h = 270
-    # center the rows: 24px each, 12px per blank line
-    y = (h - sum(12 if row is None else 24 for row in INFO)) / 2 + 17
-    lines = []
-    for row in INFO:
-        if row is None:
-            y += 12
-            continue
-        lines.append(f'<text class="m" x="292" y="{y}" font-size="14" fill="{t["muted"]}">{escape(row[0])}</text>'
-                     f'<text class="m" x="412" y="{y}" font-size="14" fill="{t["ink"]}">{escape(row[1])}</text>')
-        y += 24
-    return svg(840, h, t, sphere(t, 28, (h - 17 * 13.2) / 2 + 10) + "".join(lines))
+    body = ""
+    for rows, x, indent in zip(INFO, (40, 516), (88, 80)):
+        for i, (label, value) in enumerate(rows):
+            y = 46 + i * 26
+            body += (f'<text class="m" x="{x}" y="{y}" font-size="13" fill="{t["muted"]}">{escape(label)}</text>'
+                     f'<text class="m" x="{x + indent}" y="{y}" font-size="13" fill="{t["ink"]}">{escape(value)}</text>')
+    return svg(840, 136, t, body)
 
 
 def art(key, t):
