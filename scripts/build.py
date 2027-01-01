@@ -16,7 +16,6 @@ DATA = ROOT / "scripts" / "data.json"
 INFO = [
     ("school", "Santa Clara University"),
     ("degree", "B.S. Computer Science & Engineering"),
-    ("class", "2029"),
     None,
     ("languages", "Python, C++, Java, C, TypeScript, JavaScript"),
     ("libraries", "FastAPI, React, pandas, statsmodels, JUCE"),
@@ -112,9 +111,10 @@ def about(t, data):
     if data.get("stats"):
         s = data["stats"]
         rows += [None, ("past year", f'{s["contributions"]:,} contributions'), ("public repos", str(s["repos"]))]
-    lines = [f'<text class="m" x="292" y="48" font-size="15" fill="{t["ink"]}">shreyas@suman</text>'
-             f'<path d="M292 62H808" stroke="{t["line"]}"/>']
-    y = 88
+    h = 270
+    # center the rows: 24px each, 12px per blank line
+    y = (h - sum(12 if row is None else 24 for row in rows)) / 2 + 17
+    lines = []
     for row in rows:
         if row is None:
             y += 12
@@ -122,7 +122,6 @@ def about(t, data):
         lines.append(f'<text class="m" x="292" y="{y}" font-size="14" fill="{t["muted"]}">{escape(row[0])}</text>'
                      f'<text class="m" x="412" y="{y}" font-size="14" fill="{t["ink"]}">{escape(row[1])}</text>')
         y += 24
-    h = max(y + 8, 270)
     return svg(840, h, t, sphere(t, 28, (h - 17 * 13.2) / 2 + 10) + "".join(lines))
 
 
